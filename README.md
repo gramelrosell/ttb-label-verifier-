@@ -56,8 +56,7 @@ app/
     claude_vision.py     ← primary reader (Anthropic Claude vision)
     tesseract_ocr.py     ← offline fallback reader (no network)
     __init__.py          ← factory: picks the best available reader
-tests/test_verifier.py   ← unit tests for every stakeholder edge case
-samples/                 ← generator + example compliant / non-compliant labels
+test_verifier.py         ← unit tests for every stakeholder edge case
 ```
 
 The **Extractor interface** is the core architectural idea: the verification
@@ -70,8 +69,8 @@ variable.
 ## Quick start
 
 ```bash
-git clone <your-repo-url>
-cd ttb-label-verifier
+git clone https://github.com/gramelrosell/ttb-label-verifier-.git
+cd ttb-label-verifier-
 pip install -r requirements.txt
 
 # (offline OCR path also needs the tesseract binary)
@@ -96,17 +95,10 @@ Open the URL Streamlit prints (usually http://localhost:8501).
 
 The app runs out-of-the-box with **no API key** using local OCR.
 
-### Generate test labels
-
-```bash
-PYTHONPATH=. python samples/generate_samples.py
-# creates a compliant label and a non-compliant (title-case warning) one
-```
-
 ### Run the tests
 
 ```bash
-PYTHONPATH=. python -m pytest tests/ -q
+PYTHONPATH=. python -m pytest test_verifier.py -q
 ```
 
 ### (Optional) Run the API backend
@@ -129,7 +121,7 @@ Deployed on **Streamlit Community Cloud** (single-process, free, GitHub-linked):
 
 `packages.txt` installs the Tesseract system binary automatically.
 
-**Live URL:** _<paste your deployed URL here once published>_
+**Live demo:** available on request.
 
 ---
 
@@ -159,3 +151,8 @@ Deployed on **Streamlit Community Cloud** (single-process, free, GitHub-linked):
 - An on-prem vision model option for firewalled networks (drop-in `Extractor`).
 - Field bounding-box overlays so agents see *where* on the label each value was
   read from.
+
+---
+
+## Author
+**Gramel Rosell Jr.** · M.S. Data Science candidate, Belhaven University · [LinkedIn](https://www.linkedin.com/in/gramelroselljr) · gramelrosell@outlook.com
